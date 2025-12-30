@@ -10,3 +10,8 @@ categories.workspace = true
 readme = "README.md"
 
 [dependencies]
+quanta = { version = "0.12", optional = true }
+
+[features]
+default = []
+quanta-clock = ["quanta"]
