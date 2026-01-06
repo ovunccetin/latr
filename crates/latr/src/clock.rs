@@ -17,7 +17,7 @@
 /// ## Overflow
 /// The return type is `u64`. At nanosecond resolution it wraps only after ~584 years, so overflow is
 /// irrelevant for typical program lifetimes.
-pub trait Clock {
+pub trait Clock: Send + Sync + 'static {
     /// Returns a monotonic timestamp in nanoseconds since this clock's epoch.
     ///
     /// The absolute value has no standalone meaning; use it only by **subtracting** two timestamps
@@ -38,7 +38,7 @@ pub trait Clock {
 /// ## Notes
 /// `std::time::Instant` is monotonic and unrelated to wall-clock time (it cannot be converted to a
 /// date/time).
-struct StdClock {
+pub struct StdClock {
     /// Reference instant that defines this clock's epoch.
     origin: std::time::Instant,
 }
@@ -80,7 +80,7 @@ impl Clock for StdClock {
 /// ## Caveats
 /// - Behavior, accuracy, and performance depend on platform support and `quanta` configuration.
 /// - As with all implementations, timestamps are only comparable within the same instance.
-struct QuantaClock {
+pub struct QuantaClock {
     /// Underlying quanta clock instance used to read timestamps.
     clock: quanta::Clock,
     /// Reference instant that defines this clock's epoch.
